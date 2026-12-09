@@ -127,11 +127,10 @@ def admin_endpoint():
 @require_auth
 @require_scope("read:messages")
 def private_scoped():
-    print(g.user_claims)
     return jsonify({
         "message": "Private scoped endpoint - read:messages permission granted",
         "user": g.user_claims.get("sub")
     })
 
 if __name__ == "__main__":
-    app.run(debug=True, port=8080)
+    app.run(debug=True, host="0.0.0.0", port=8080)
